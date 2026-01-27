@@ -1,0 +1,72 @@
+{
+  "watches": [
+    {
+      "id": 1,
+      "name": "Royal Chronograph",
+      "description": "18k Gold Finish, Automatic Movement. A masterpiece of engineering featuring a complex chronograph complication.",
+      "price": "$2,450",
+      "imageId": "gold",
+      "imageUrl": "/images/watch-gold.png"
+    },
+    {
+      "id": 2,
+      "name": "Silver Moon",
+      "description": "Stainless Steel, Sapphire Crystal. Inspired by the celestial bodies, offering minimal elegance for the modern wrist.",
+      "price": "$1,890",
+      "imageId": "silver",
+      "imageUrl": "/images/watch-silver.png"
+    },
+    {
+      "id": 3,
+      "name": "Midnight Diver",
+      "description": "Titanium Case, 300m Water Resistance. Built for the depths, featuring luminescent markers and a robust automatic movement.",
+      "price": "$3,200",
+      "imageId": "midnight",
+      "imageUrl": "/images/watch-midnight.png"
+    },
+    {
+      "id": 4,
+      "name": "Vintage Classic",
+      "description": "Rose Gold, Hand-Stitched Leather. A tribute to the golden age of watchmaking, featuring a warm cream dial.",
+      "price": "$1,550",
+      "imageId": "vintage",
+      "imageUrl": "/images/watch-vintage.png"
+    },
+    {
+      "name": "errfew",
+      "description": "fxfbhdfb",
+      "price": "87658",
+      "imageUrl": "/uploads/1769028447653_download_(21).jpg",
+      "id": 1769028463619
+    }
+  ],
+  "blogs": [
+    {
+      "id": 1,
+      "slug": "art-of-craftsmanship",
+      "title": "The Art of Craftsmanship",
+      "excerpt": "Discover the intricate process behind every Luxor movement, where centuries-old traditions meet modern precision engineering.",
+      "date": "October 12, 2025",
+      "image": "/images/blog-craftsmanship.png",
+      "category": "Behind the Scenes"
+    },
+    {
+      "id": 2,
+      "slug": "sourcing-excellence",
+      "title": "Sourcing Excellence",
+      "excerpt": "From ethically sourced gold to aerospace-grade titanium, explore the materials that define the durability and beauty of our timepieces.",
+      "date": "September 28, 2025",
+      "image": "/images/blog-materials.png",
+      "category": "Materials"
+    },
+    {
+      "id": 3,
+      "slug": "history-of-horology",
+      "title": "A Brief History of Horology",
+      "excerpt": "Tracing the evolution of timekeeping from the first mechanical clocks to the wrist-worn masterpieces of today.",
+      "date": "September 15, 2025",
+      "image": "/images/blog-history.png",
+      "category": "History"
+    }
+  ]
+}

@@ -1,42 +1,22 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
-
-const posts = [
-    {
-        id: 1,
-        slug: "art-of-craftsmanship",
-        title: "The Art of Craftsmanship",
-        excerpt: "Discover the intricate process behind every Luxor movement, where centuries-old traditions meet modern precision engineering.",
-        date: "October 12, 2025",
-        image: "/images/blog-craftsmanship.png",
-        category: "Behind the Scenes"
-    },
-    {
-        id: 2,
-        slug: "sourcing-excellence",
-        title: "Sourcing Excellence",
-        excerpt: "From ethically sourced gold to aerospace-grade titanium, explore the materials that define the durability and beauty of our timepieces.",
-        date: "September 28, 2025",
-        image: "/images/blog-materials.png",
-        category: "Materials"
-    },
-    {
-        id: 3,
-        slug: "history-of-horology",
-        title: "A Brief History of Horology",
-        excerpt: "Tracing the evolution of timekeeping from the first mechanical clocks to the wrist-worn masterpieces of today.",
-        date: "September 15, 2025",
-        image: "/images/blog-history.png",
-        category: "History"
-    }
-]
+import { BlogPost } from "@/lib/db"
 
 export default function BlogPage() {
+    const [posts, setPosts] = useState<BlogPost[]>([])
+
+    useEffect(() => {
+        fetch('/api/blogs')
+            .then(res => res.json())
+            .then(data => setPosts(data))
+    }, [])
+
     return (
         <main className="min-h-screen bg-stone-50 selection:bg-amber-100 selection:text-amber-900">
             <Navbar />

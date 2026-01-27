@@ -1,47 +1,22 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
-
-const collection = [
-    {
-        id: 1,
-        name: "Royal Chronograph",
-        description: "18k Gold Finish, Automatic Movement. A masterpiece of engineering featuring a complex chronograph complication.",
-        price: "$2,450",
-        image: "/images/watch-gold.png",
-        bg: "bg-stone-50"
-    },
-    {
-        id: 2,
-        name: "Silver Moon",
-        description: "Stainless Steel, Sapphire Crystal. Inspired by the celestial bodies, offering minimal elegance for the modern wrist.",
-        price: "$1,890",
-        image: "/images/watch-silver.png",
-        bg: "bg-stone-900 text-white"
-    },
-    {
-        id: 3,
-        name: "Midnight Diver",
-        description: "Titanium Case, 300m Water Resistance. Built for the depths, featuring luminescent markers and a robust automatic movement.",
-        price: "$3,200",
-        image: "/images/watch-midnight.png",
-        bg: "bg-stone-800 text-white"
-    },
-    {
-        id: 4,
-        name: "Vintage Classic",
-        description: "Rose Gold, Hand-Stitched Leather. A tribute to the golden age of watchmaking, featuring a warm cream dial.",
-        price: "$1,550",
-        image: "/images/watch-vintage.png",
-        bg: "bg-amber-50"
-    }
-]
+import { Watch } from "@/lib/db"
 
 export default function CollectionPage() {
+    const [collection, setCollection] = useState<Watch[]>([])
+
+    useEffect(() => {
+        fetch('/api/watches')
+            .then(res => res.json())
+            .then(data => setCollection(data))
+    }, [])
+
     return (
         <main className="min-h-screen bg-stone-50 selection:bg-amber-100 selection:text-amber-900">
             <Navbar />
@@ -67,11 +42,11 @@ export default function CollectionPage() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ delay: index * 0.1 }}
-                            className={`group flex flex-col md:flex-row items-center gap-12 rounded-xl overflow-hidden p-8 md:p-12 ${watch.bg} shadow-sm`}
+                            className={`group flex flex-col md:flex-row items-center gap-12 rounded-xl overflow-hidden p-8 md:p-12 bg-white shadow-sm border border-stone-100`}
                         >
-                            <div className="relative aspect-square w-full md:w-1/2 max-w-md overflow-hidden rounded-lg">
+                            <div className="relative aspect-square w-full md:w-1/2 max-w-md overflow-hidden rounded-lg bg-stone-50">
                                 <Image
-                                    src={watch.image}
+                                    src={watch.imageUrl}
                                     alt={watch.name}
                                     width={600}
                                     height={600}
@@ -81,16 +56,15 @@ export default function CollectionPage() {
 
                             <div className="flex-1 text-center md:text-left space-y-6">
                                 <h2 className="text-4xl font-serif font-bold">{watch.name}</h2>
-                                <p className={`text-lg leading-relaxed ${watch.bg.includes('text-white') ? 'text-stone-300' : 'text-stone-600'}`}>
+                                <p className="text-lg leading-relaxed text-stone-600">
                                     {watch.description}
                                 </p>
-                                <p className="text-3xl font-light">{watch.price}</p>
+                                <p className="text-3xl font-light text-amber-600">{watch.price}</p>
 
                                 <div className="pt-4">
                                     <Button
-                                        variant={watch.bg.includes('text-white') ? 'outline' : 'luxor'}
+                                        variant="luxor"
                                         size="lg"
-                                        className={watch.bg.includes('text-white') ? 'border-stone-600 text-white hover:bg-white hover:text-black' : ''}
                                         onClick={() => {
                                             const text = encodeURIComponent(`Hi, I'm interested in the ${watch.name} priced at ${watch.price}.`)
                                             window.open(`https://wa.me/1234567890?text=${text}`, '_blank')
